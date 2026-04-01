@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- Splash Screen -->
+<div id="splash-screen" class="splash">
+  <div class="splash-card">
+    <h1>Surya Siddhanta Calculator</h1>
+    <p class="mentor">Mentor: Prof. Madan Mohan Pathak</p>
+    <p class="developer">Developed by: Dr. Anand Prakash Pathak, Gold Medalist</p>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="main-app" class="hidden">
+  <header>
+    <h2>Surya Siddhant Calculator</h2>
+  </header>
+
+  <!-- User Inputs -->
+  <section class="input-panel">
+    <div class="input-group">
+      <label>इष्ट शक वर्ष:</label>
+      <input type="number" id="shaka" value="1947">
+    </div>
+    <div class="input-group">
+      <label>गत मास (1-12):</label>
+      <input type="number" id="gm" value="5">
+    </div>
+    <div class="input-group">
+      <label>गत तिथि (1-30):</label>
+      <input type="number" id="gt" value="15">
+    </div>
+    <div class="input-group">
+      <label>गत वार:</label>
+      <select id="wd">
+        <option value="0">रविवार</option>
+        <option value="1">सोमवार</option>
+        <option value="2">मंगलवार</option>
+        <option value="3">बुधवार</option>
+        <option value="4">गुरुवार</option>
+        <option value="5">शुक्रवार</option>
+        <option value="6">शनिवार</option>
+      </select>
+    </div>
+    <div class="input-group highlight-input">
+      <label>इष्ट समय:</label>
+      <input type="text" id="user_time" value="5:29 AM" placeholder="e.g. 5:29 AM">
+    </div>
+    <div class="input-group highlight-input">
+      <label>लम्बज्या:</label>
+      <input type="number" id="lambajya" value="3438" title="विषुवत रेखा पर लम्बज्या 3438 (त्रिज्या) होती है">
+    </div>
+    <button id="calc-btn">गणना करो</button>
+  </section>
+
+  <!-- Tabs Navigation (Dropdown) -->
+<div class="tabs-dropdown-container">
+  <select id="tab-dropdown" class="tab-dropdown">
+    <!-- यह ड्रॉपडाउन का मुख्य नाम 'मेनू' सेट करेगा -->
+    <option value="" disabled selected>☰ Menu</option>
+    
+    <!-- इसके अंदर सारे टैब्स के नाम दिखेंगे -->
+    <option value="tab-ahargana">1. अहर्गण साधन</option>
+    <option value="tab-mean">2. मध्यम ग्रह साधन</option>
+    <option value="tab-samvat">3. संवत्सर साधन</option>
+    <option value="tab-paridhi">4. स्पष्ट भू-परिधि</option>
+    <option value="tab-true">5. स्पष्ट ग्रह साधन</option>
+    <option value="tab-panchang">6. पंचांग साधन</option>
+  </select>
+</div>
+
+  <!-- Tabs Content -->
+  <div class="output-panel">
+    <div id="tab-ahargana" class="tab-content active">
+      <div class="card" id="out-ahargana"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+    <div id="tab-mean" class="tab-content">
+      <div class="card" id="out-mean"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+    <div id="tab-samvat" class="tab-content">
+      <div class="card" id="out-samvat"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+    <div id="tab-paridhi" class="tab-content">
+      <div class="card" id="out-paridhi"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+    <div id="tab-true" class="tab-content">
+      <div id="out-true"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+    <div id="tab-panchang" class="tab-content">
+      <div class="card" id="out-panchang"><p class="placeholder">परिणाम यहाँ प्रदर्शित होंगे...</p></div>
+    </div>
+  </div>
+  <!-- Rule-Based Chatbot UI -->
+<div class="chatbot-container" id="chatbot-container">
+  <div class="chat-header" onclick="toggleChat()">
+    💬 सहायता
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="bot-msg">नमस्ते! मध्यमाधिकार एवं स्पष्टाधिकार सम्बन्धित विषयों की जानकारी के लिए प्रश्न पूछें </div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="अपना सवाल यहाँ लिखें...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p><strong>Developed by Dr. Anand Prakash Pathak</strong></p>
+    <p>&copy; Surya Siddhanta Calculator</p>
+  </footer>
+</div>
+</div>
+<script src="script.js"></script>
+  </body>
+</html>

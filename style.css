@@ -1,0 +1,102 @@
+:root {
+  --primary: #8e44ad;
+  --secondary: #2980b9;
+  --bg: #f5f6fa;
+  --card-bg: #ffffff;
+  --text: #2f3640;
+  --border: #dcdde1;
+}
+body { 
+  margin: 0; 
+  font-family: 'Segoe UI', Tahoma, sans-serif; 
+  background-color: var(--bg); 
+  color: var(--text); 
+}
+
+/* Splash Screen */
+.splash {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(135deg, #192a56, #273c75);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999; transition: opacity 0.5s ease-out;
+}
+.splash-card {
+  background: white; padding: 40px; border-radius: 12px;
+  text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: popIn 0.6s ease-out;
+}
+.splash-card h1 { color: var(--primary); font-size: 2.2rem; margin-top: 0; margin-bottom: 20px; }
+.splash-card .mentor { font-size: 1.2rem; font-weight: bold; color: var(--secondary); }
+.splash-card .developer { font-size: 1.1rem; color: #718093; margin-top: 10px; }
+
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.hidden { display: none !important; }
+
+/* Main UI */
+#main-app { max-width: 1050px; margin: 0 auto; padding: 20px; }
+header h2 { text-align: center; color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 10px; }
+
+.input-panel {
+  display: flex; flex-wrap: wrap; gap: 15px; background: var(--card-bg); padding: 20px;
+  border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; align-items: flex-end;
+}
+.input-group { display: flex; flex-direction: column; }
+.input-group label { font-weight: bold; margin-bottom: 5px; font-size: 0.9rem; }
+.input-group input, .input-group select { padding: 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 1rem; width: 140px; }
+.highlight-input input { border: 2px solid var(--primary); background: #fdf2e9; }
+#calc-btn { background: var(--primary); color: white; border: none; padding: 10px 25px; font-size: 1.1rem; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+#calc-btn:hover { background: #732d91; }
+
+/* Menu Dropdown */
+.tabs-dropdown-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+.tab-dropdown {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #ffffff; 
+  background-color: var(--primary); 
+  border: none;
+  border-radius: 8px; 
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  appearance: none; 
+}
+.tab-dropdown:hover, .tab-dropdown:focus {
+  background-color: #732d91; 
+  outline: none;
+}
+.tab-dropdown option {
+  background-color: var(--card-bg); 
+  color: var(--text); 
+  font-weight: normal;
+  padding: 10px;
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+/* Cards & Output */
+.card { background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid var(--secondary); }
+.card h3 { margin-top: 0; color: var(--secondary); border-bottom: 1px dashed var(--border); padding-bottom: 5px; }
+.step-row { margin: 8px 0; font-size: 1.05rem; line-height: 1.5; }
+.step-row.highlight { font-weight: bold; color: var(--primary); }
+.final-ans { font-weight: bold; color: #1e8449; background: #eafaf1; padding: 8px 12px; border-radius: 4px; display: inline-block; margin-top: 15px; font-size: 1.1rem; border: 1px solid #2ecc71; }
+.planet-block { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #ecf0f1; }
+.planet-title { font-size: 1.3rem; font-weight: bold; color: var(--primary); margin-bottom: 12px; background: #f3e5f5; padding: 5px 10px; border-radius: 4px;}
+.calc-grid { display: grid; grid-template-columns: 1fr; gap: 5px; margin-left: 10px;}
+
+/* Footer Styles */
+.app-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--border);
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+.app-footer p { margin: 5px 0; }
+.app-footer strong { color: var(--primary); font-size: 1.2rem; }
